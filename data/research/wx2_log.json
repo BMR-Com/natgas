@@ -70,5 +70,10 @@
    "heating_weekly"
   ]
  ],
- "fail": []
+ "fail": [
+  [
+   "https://api.open-meteo.com/v1/forecast",
+   "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=180)"
+  ]
+ ]
 }
