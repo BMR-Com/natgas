@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-04T01:42",
+"generated": "2026-12-04T10:57",
 "source": "NOAA NOHRSC National Snow Analysis, Lower 48",
 "by_date": {
 "2026-12-04": {
@@ -14,8 +14,8 @@
 "cover_pct": 22.7,
 "avg_depth_in": null
 },
-"2022-12-04": {
-"cover_pct": 24.7,
+"2023-12-04": {
+"cover_pct": 17.5,
 "avg_depth_in": null
 },
 "2021-12-04": {
@@ -24,10 +24,6 @@
 },
 "2019-12-04": {
 "cover_pct": 39.2,
-"avg_depth_in": null
-},
-"2017-12-04": {
-"cover_pct": 15.5,
 "avg_depth_in": null
 }
 }
