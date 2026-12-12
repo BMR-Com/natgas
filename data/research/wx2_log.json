@@ -63,21 +63,12 @@
   ],
   [
    "snow",
-   11
+   5
   ],
   [
    "cpc dd",
    "heating_weekly"
   ]
  ],
- "fail": [
-  [
-   "https://ensemble-api.open-meteo.com/v1/ensemble",
-   "HTTPSConnectionPool(host='ensemble-api.open-meteo.com', port=443): Read timed out. (read timeout=180)"
-  ],
-  [
-   "https://ensemble-api.open-meteo.com/v1/ensemble",
-   "HTTPSConnectionPool(host='ensemble-api.open-meteo.com', port=443): Read timed out. (read timeout=180)"
-  ]
- ]
+ "fail": []
 }
