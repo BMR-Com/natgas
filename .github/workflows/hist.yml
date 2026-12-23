@@ -2,16 +2,33 @@ name: Winter history (temporary)
 on: {push: {branches: ['tmp/wx-history']}}
 permissions: {contents: write}
 jobs:
-  other:
+  gefs:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        r: ['2017-01-01 2017-02-05', '2017-02-04 2017-04-05', '2017-10-15 2017-11-20', '2017-11-19 2017-12-25', '2017-12-24 2018-01-28', '2018-01-27 2018-03-03', '2018-03-02 2018-04-05',
+            '2018-10-15 2018-11-20', '2018-11-19 2018-12-25', '2018-12-24 2019-01-28', '2019-01-27 2019-03-03', '2019-03-02 2019-04-05',
+            '2019-10-15 2019-11-20', '2019-11-19 2019-12-25', '2019-12-24 2020-01-28', '2020-01-27 2020-03-03', '2020-03-02 2020-04-05']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q pandas requests ./vendor/tvdatafeed websocket-client
-      - run: mkdir -p out && python research/probe_refc.py | tee out/probe_refc.txt; python research/indices.py | tee out/indices.log
-      - run: python research/ng_contracts.py | tee out/contracts.log
+      - run: pip install -q numpy requests eccodes eccodeslib || pip install -q numpy requests eccodes
+      - run: |
+          mkdir -p new; set -- ${{ matrix.r }}; python research/gefs_hist.py $1 $2 new/gefs_$1.npz
+      - uses: actions/upload-artifact@v4
+        with: {name: 'g${{ strategy.job-index }}', path: new}
+  save:
+    needs: [gefs]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
       - run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
           git add -f out && git commit -qm "history data [skip ci]" && git pull -q --rebase && git push -q

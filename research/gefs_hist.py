@@ -13,13 +13,18 @@ def S():
     if not hasattr(loc, "s"):
         loc.s = requests.Session(); loc.s.mount("https://", requests.adapters.HTTPAdapter(pool_connections=4, pool_maxsize=4, max_retries=3))
     return loc.s
-def key(d, cc, h):
+MEM = ["avg"]
+def key(d, cc, h, m="avg"):
     y = d.strftime("%Y%m%d")
     if d >= dt.date(2020, 9, 23): return f"gefs.{y}/{cc}/atmos/pgrb2ap5/geavg.t{cc}z.pgrb2a.0p50.f{h:03d}"
-    hh = f"{h:02d}" if h < 100 else str(h)
-    if d >= dt.date(2018, 7, 27): return f"gefs.{y}/{cc}/pgrb2a/geavg.t{cc}z.pgrb2af{hh}"
-    return f"gefs.{y}/{cc}/geavg.t{cc}z.pgrb2af{hh}"
+    sub = "pgrb2a/" if d >= dt.date(2018, 7, 27) else ""
+    return [f"gefs.{y}/{cc}/{sub}ge{m}.t{cc}z.pgrb2af{h:03d}", f"gefs.{y}/{cc}/{sub}ge{m}.t{cc}z.pgrb2af{h:02d}"]
 def field(k):
+    if isinstance(k, list):
+        for x in k:
+            v = field(x)
+            if v is not None: return v
+        return None
     for _ in range(3):
         try:
             r = S().get(B + k + ".idx", timeout=30)
@@ -44,11 +49,13 @@ def field(k):
 def main():
     a, b = dt.date.fromisoformat(sys.argv[1]), dt.date.fromisoformat(sys.argv[2])
     leads = list(range(6, 385, 6)); runs = [(a + dt.timedelta(i), cc) for i in range((b - a).days + 1) for cc in ("00", "12")]
-    A = np.full((len(runs), len(leads), len(CITIES)), np.nan, np.float32)
+    old = b < dt.date(2020, 9, 23); mem = ["c00"] + [f"p{i:02d}" for i in range(1, 11)] if old else ["avg"]
+    Z = np.full((len(runs), len(leads), len(mem), len(CITIES)), np.nan, np.float32)
     def job(t):
-        r, l = t; v = field(key(*runs[r], leads[l]))
-        if v is not None: A[r, l] = v
-    with ThreadPoolExecutor(48) as ex: list(ex.map(job, [(r, l) for r in range(len(runs)) for l in range(len(leads))]))
+        r, l, m = t; v = field(key(*runs[r], leads[l], mem[m]) if old else key(*runs[r], leads[l]))
+        if v is not None: Z[r, l, m] = v
+    with ThreadPoolExecutor(64) as ex: list(ex.map(job, [(r, l, m) for r in range(len(runs)) for l in range(len(leads)) for m in range(len(mem))]))
+    n = np.isfinite(Z).all(3).sum(2); A = np.where(n[..., None] >= (6 if old else 1), np.nanmean(Z, axis=2), np.nan)
     ok = np.isfinite(A).all(2).mean(1)
     print("runs", len(runs), "complete", int((ok > .9).sum()), "missing", [f"{d}{c}" for (d, c), o in zip(runs, ok) if o < .5][:40])
     np.savez_compressed(sys.argv[3], t10=np.where(np.isfinite(A), np.round(A * 10), -32768).astype(np.int16), runs=np.array([f"{d}T{c}" for d, c in runs]), leads=np.array(leads), cities=np.array([c[0] for c in CITIES]))
