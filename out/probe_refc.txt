@@ -1,0 +1,27 @@
+GEFSv12/reforecast/2010/2010011500/ ['GEFSv12/reforecast/2010/2010011500/c00/', 'GEFSv12/reforecast/2010/2010011500/p01/', 'GEFSv12/reforecast/2010/2010011500/p02/', 'GEFSv12/reforecast/2010/2010011500/p03/', 'GEFSv12/reforecast/2010/2010011500/p04/'] 0
+GEFSv12/reforecast/2010/2010011500/c00/ ['GEFSv12/reforecast/2010/2010011500/c00/Days:1-10/', 'GEFSv12/reforecast/2010/2010011500/c00/Days:10-16/'] 0
+GEFSv12/reforecast/2003/2003011500/ ['GEFSv12/reforecast/2003/2003011500/c00/', 'GEFSv12/reforecast/2003/2003011500/p01/', 'GEFSv12/reforecast/2003/2003011500/p02/', 'GEFSv12/reforecast/2003/2003011500/p03/', 'GEFSv12/reforecast/2003/2003011500/p04/', 'GEFSv12/reforecast/2003/2003011500/p05/', 'GEFSv12/reforecast/2003/2003011500/p06/', 'GEFSv12/reforecast/2003/2003011500/p07/', 'GEFSv12/reforecast/2003/2003011500/p08/', 'GEFSv12/reforecast/2003/2003011500/p09/', 'GEFSv12/reforecast/2003/2003011500/p10/'] 0
+GEFSv12/reforecast/2010/2010011500/c00/Days:1-10/tmp_2m [('tmp_2m_2010011500_c00.grib2', 59119), ('tmp_2m_2010011500_c00.grib2.idx', 5)]
+GEFSv12/reforecast/2010/2010011500/c00/Days:10-16/tmp_2m [('tmp_2m_2010011500_c00.grib2', 5632), ('tmp_2m_2010011500_c00.grib2.idx', 1)]
+GEFSv12/reforecast/2003/2003011500/p01/Days:1-10/tmp_2m [('tmp_2m_2003011500_p01.grib2', 59496), ('tmp_2m_2003011500_p01.grib2.idx', 5)]
+20170110 ['gefs.20170110/00/', 'gefs.20170110/06/', 'gefs.20170110/12/', 'gefs.20170110/18/'] 0
+  00: [] 1000 ['gec00.t00z.pgrb2aanl', 'gec00.t00z.pgrb2aanl.idx', 'gec00.t00z.pgrb2af000']
+   gefs.20170110/00/ge 1000 [('gefs.20170110/00/gec00.t00z.pgrb2aanl', 3214), ('gefs.20170110/00/gec00.t00z.pgrb2aanl.idx', 3)] []
+20171210 ['gefs.20171210/00/', 'gefs.20171210/06/', 'gefs.20171210/12/', 'gefs.20171210/18/'] 0
+  00: [] 1000 ['gec00.t00z.pgrb2aanl', 'gec00.t00z.pgrb2aanl.idx', 'gec00.t00z.pgrb2af000']
+   gefs.20171210/00/ge 1000 [('gefs.20171210/00/gec00.t00z.pgrb2aanl', 3300), ('gefs.20171210/00/gec00.t00z.pgrb2aanl.idx', 3)] []
+20180110 ['gefs.20180110/00/', 'gefs.20180110/06/', 'gefs.20180110/12/', 'gefs.20180110/18/'] 0
+  00: [] 1000 ['gec00.t00z.pgrb2aanl', 'gec00.t00z.pgrb2aanl.idx', 'gec00.t00z.pgrb2af000']
+   gefs.20180110/00/ge 1000 [('gefs.20180110/00/gec00.t00z.pgrb2aanl', 3308), ('gefs.20180110/00/gec00.t00z.pgrb2aanl.idx', 3)] []
+20180801 ['gefs.20180801/00/', 'gefs.20180801/06/', 'gefs.20180801/12/', 'gefs.20180801/18/'] 0
+  00: ['gefs.20180801/00/pgrb2a/', 'gefs.20180801/00/pgrb2b/'] 0 []
+   gefs.20180801/00/pgrb2a/ge 1000 [('gefs.20180801/00/pgrb2a/gec00.t00z.pgrb2aanl', 3370), ('gefs.20180801/00/pgrb2a/gec00.t00z.pgrb2aanl.idx', 3)] []
+20190110 ['gefs.20190110/00/', 'gefs.20190110/06/', 'gefs.20190110/12/', 'gefs.20190110/18/'] 0
+  00: ['gefs.20190110/00/pgrb2a/', 'gefs.20190110/00/pgrb2b/'] 0 []
+   gefs.20190110/00/pgrb2a/ge 1000 [('gefs.20190110/00/pgrb2a/gec00.t00z.pgrb2aanl', 3417), ('gefs.20190110/00/pgrb2a/gec00.t00z.pgrb2aanl.idx', 3)] []
+20200110 ['gefs.20200110/00/', 'gefs.20200110/06/', 'gefs.20200110/12/', 'gefs.20200110/18/'] 0
+  00: ['gefs.20200110/00/pgrb2a/', 'gefs.20200110/00/pgrb2b/'] 0 []
+   gefs.20200110/00/pgrb2a/ge 1000 [('gefs.20200110/00/pgrb2a/gec00.t00z.pgrb2aanl', 3726), ('gefs.20200110/00/pgrb2a/gec00.t00z.pgrb2aanl.idx', 3)] []
+20200901 ['gefs.20200901/00/', 'gefs.20200901/06/', 'gefs.20200901/12/', 'gefs.20200901/18/'] 0
+  00: ['gefs.20200901/00/pgrb2a/', 'gefs.20200901/00/pgrb2b/'] 0 []
+   gefs.20200901/00/pgrb2a/ge 1000 [('gefs.20200901/00/pgrb2a/gec00.t00z.pgrb2aanl', 3623), ('gefs.20200901/00/pgrb2a/gec00.t00z.pgrb2aanl.idx', 3)] []

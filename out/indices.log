@@ -1,0 +1,8 @@
+ao.csv 200 829037 year,month,day,ao_index_cdas | 1950,1,1,-2.5114431381225586 | 1950,1,2,-1.5054999589920044 | 195
+nao.csv 200 830859 year,month,day,nao_index_cdas | 1950,1,1,0.36500000953674316 | 1950,1,2,0.09600000083446503 | 19
+pna.csv 200 830680 year,month,day,pna_index_cdas | 1950,1,1,-1.3320000171661377 | 1950,1,2,-1.4049999713897705 | 19
+epo.txt 200 542754 1948 01 01  203.69 | 1948 01 02  328.68 | 1948 01 03  247.44 | 1948 01 04  271.08 | 1948 01 05  28
+wpo.txt 200 542754 1948 01 01   89.36 | 1948 01 02  125.03 | 1948 01 03  191.11 | 1948 01 04  244.50 | 1948 01 05  19
+oni.txt 200 23075  SEAS  YR   TOTAL   ANOM |   DJF 1950  25.01  -1.32 |   JFM 1950  25.36  -1.20 |   FMA 1950  25.
+rmm.txt 403 1386 <p>Your access is blocked due to the detection of a potential automated access request. Th
+dd_index.html 200 2841 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"> | <html> |  <head> |   <title>Index of /
