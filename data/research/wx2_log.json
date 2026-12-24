@@ -23,7 +23,7 @@
   [
    "vortex",
    "ecmwf_ifs025",
-   26
+   25
   ],
   [
    "tele",
@@ -70,10 +70,5 @@
    "heating_weekly"
   ]
  ],
- "fail": [
-  [
-   "https://api.open-meteo.com/v1/forecast",
-   "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=180)"
-  ]
- ]
+ "fail": []
 }
